@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>OTP Failed</title>
+</head>
+<body>
+  <h2 style="color:red;">❌ Verification Failed</h2>
+  <p>The OTP was invalid or expired. Please try again.</p>
+
+  <form method="post" action="/verify-otp">
+    <input type="hidden" name="username" th:value="${username}" />
+    <input type="hidden" name="secret" th:value="${secret}" />
+    <input type="text" name="otp" placeholder="Enter OTP again" required />
+    <button type="submit">Retry</button>
+  </form>
+
+  <p th:if="${error}" style="color:red;" th:text="${error}"></p>
+</body>
+</html>
